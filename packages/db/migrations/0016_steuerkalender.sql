@@ -1,0 +1,2 @@
+ALTER TABLE "organizations" ADD COLUMN "income_tax_prepayments" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "organizations" ADD COLUMN "trade_tax_prepayments" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,65 @@
+# Produktion auf einem Server (z. B. Hetzner Cloud, Standort Deutschland).
+# Start: docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build
+# Protokolle der Container je Dienst auf 3 x 10 MB begrenzen, sonst wachsen sie unbegrenzt.
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  db:
+    logging: *logging
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt}
+      POSTGRES_DB: kos
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kos -d kos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    logging: *logging
+    build: { context: .., target: migrate }
+    environment:
+      DATABASE_URL: postgres://kos:${POSTGRES_PASSWORD}@db:5432/kos
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  web:
+    logging: *logging
+    build: { context: .., target: web }
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://kos:${POSTGRES_PASSWORD}@db:5432/kos
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET fehlt}
+      BETTER_AUTH_URL: https://${DOMAIN:?DOMAIN fehlt}
+      # Caddy setzt X-Forwarded-For selbst (fremde Werte verwirft es), deshalb darf die App ihn hier für die Anmeldebremse nutzen.
+      KOS_TRUST_PROXY: "1"
+      # Neue Konten nur fürs erste Konto; KOS_REGISTRIERUNG=offen in deploy/.env öffnet die Registrierung wieder.
+      KOS_REGISTRIERUNG: ${KOS_REGISTRIERUNG:-}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  caddy:
+    logging: *logging
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [web]
+
+volumes:
+  db-data:
+  caddy-data:

@@ -1,0 +1,114 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Nur für den Build; zur Laufzeit kommen echte Werte aus der Umgebung.
+      DATABASE_URL: postgres://ci:ci@localhost:5432/ci
+      BETTER_AUTH_SECRET: ci-only-secret-0123456789abcdef
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: Docker-Image bauen
+        run: docker build --target web -t kos-web .
+
+  oberflaeche:
+    # Bildschirmfotos der wichtigsten Seiten bei 1440 und 390 px und Prüfung der Barrierefreiheit mit axe-core
+    # (WCAG 2.2 AA, Fehler der Stufen "serious" und "critical" machen den Job rot). Die Bilder liegen im Artefakt "oberflaeche".
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: kos
+          POSTGRES_PASSWORD: kos
+          POSTGRES_DB: kos
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://kos:kos@localhost:5432/kos
+      BETTER_AUTH_SECRET: ci-only-secret-0123456789abcdef
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Datenbank und Demo-Konto
+        run: |
+          pnpm db:migrate
+          pnpm --filter @kos/web demo-daten
+      - run: pnpm --filter @kos/web build
+      - name: Chromium laden
+        run: pnpm --filter @kos/web exec playwright install --with-deps chromium
+      - name: Oberfläche prüfen
+        run: pnpm --filter @kos/web e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oberflaeche
+          path: apps/web/e2e-ergebnis
+          if-no-files-found: ignore
+
+  e-rechnung:
+    # Offizielle Prüfung der E-Rechnungen, die die App erzeugt: Mustang prüft PDF/A-3 (veraPDF),
+    # das ZUGFeRD-/Factur-X-Format und die Regeln von EN 16931 und XRechnung (Schematron).
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgres://ci:ci@localhost:5432/ci
+      MUSTANG_VERSION: 2.26.0
+      MUSTANG_SHA1: 8755fc333032f802ad7dcf3930201edfe64014e2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: pnpm install --frozen-lockfile
+      - name: Beispielrechnungen erzeugen
+        run: pnpm --filter @kos/web einvoice:samples "$RUNNER_TEMP/einvoice"
+      - name: Mustang laden
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/mustang.jar" "https://repo1.maven.org/maven2/org/mustangproject/Mustang-CLI/$MUSTANG_VERSION/Mustang-CLI-$MUSTANG_VERSION.jar"
+          echo "$MUSTANG_SHA1  $RUNNER_TEMP/mustang.jar" | sha1sum -c -
+      - name: Prüfen
+        working-directory: ${{ runner.temp }}/einvoice
+        run: |
+          fail=0
+          for f in *.pdf xrechnung-*.xml; do
+            echo "::group::$f"
+            java -jar "$RUNNER_TEMP/mustang.jar" --action validate --source "$f" > "$f.bericht.xml" 2> "$f.log" || true
+            cat "$f.bericht.xml"
+            tail -n 20 "$f.log"
+            echo "::endgroup::"
+            if grep -q 'status="invalid"' "$f.bericht.xml" || ! grep -q 'status="valid"' "$f.bericht.xml"; then
+              echo "::error title=E-Rechnung ungültig::$f besteht die Prüfung nicht (Bericht im Artefakt e-rechnung-pruefung)"
+              fail=1
+            fi
+          done
+          exit $fail
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e-rechnung-pruefung
+          path: ${{ runner.temp }}/einvoice

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+.turbo/
+.env
+*.log
+coverage/
+!deploy/.env.example
+deploy/.env
+.env*.local
+*.tsbuildinfo
+deploy/local/backups/
+deploy/local/offsite-ziel/
+deploy/local/umgezogen.txt

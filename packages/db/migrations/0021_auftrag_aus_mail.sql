@@ -1,0 +1,1 @@
+ALTER TABLE "receipt_ai_settings" ADD COLUMN "orders_enabled" boolean DEFAULT false NOT NULL;

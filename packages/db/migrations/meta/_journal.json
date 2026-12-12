@@ -1,0 +1,202 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796338596530,
+      "tag": "0000_military_quicksilver",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796340783915,
+      "tag": "0001_mixed_cassandra_nova",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796341090037,
+      "tag": "0002_whole_pixie",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796341285762,
+      "tag": "0003_careless_talisman",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796343358067,
+      "tag": "0004_rechnungen",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796348826583,
+      "tag": "0005_buchhaltung",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796350191456,
+      "tag": "0006_angebote_mahnungen",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796350618822,
+      "tag": "0007_email_versand",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796351363416,
+      "tag": "0008_kontoauszug",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796352689964,
+      "tag": "0009_unterlagen",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796355532664,
+      "tag": "0010_taetigkeitsbeginn",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796361067887,
+      "tag": "0011_termin_zielort",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796362919918,
+      "tag": "0012_rueckfahrt_weiterberechnen",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796365090148,
+      "tag": "0013_uebergabeprotokoll",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796367316862,
+      "tag": "0014_einnahmen",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796435780311,
+      "tag": "0015_kalender_abo",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796436454738,
+      "tag": "0016_steuerkalender",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796512220909,
+      "tag": "0017_monatsabschluss",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796512797284,
+      "tag": "0018_belege_postfach",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796513432357,
+      "tag": "0019_fristen",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796514000251,
+      "tag": "0020_belegerkennung",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796516402776,
+      "tag": "0021_auftrag_aus_mail",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796518344460,
+      "tag": "0022_schadensskizze",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796518823891,
+      "tag": "0023_protokoll_mail",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796529095020,
+      "tag": "0024_strecke",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796532320077,
+      "tag": "0025_steuer_ruecklage",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796532666928,
+      "tag": "0026_abo_rechnungen",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796790815624,
+      "tag": "0027_eingang",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+ALTER TABLE "sent_emails" ADD COLUMN "handover_id" uuid;--> statement-breakpoint
+ALTER TABLE "sent_emails" ADD CONSTRAINT "sent_emails_handover_id_handovers_id_fk" FOREIGN KEY ("handover_id") REFERENCES "public"."handovers"("id") ON DELETE set null ON UPDATE no action;

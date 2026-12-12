@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: kos
+      POSTGRES_PASSWORD: kos
+      POSTGRES_DB: kos
+    ports:
+      # Nur für die Entwicklung und nur auf diesem Rechner erreichbar (Passwort kos ist bekannt).
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+volumes:
+  db-data:

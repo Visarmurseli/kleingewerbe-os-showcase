@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+/*
+ * Designsystem „Klar“ (Figma: „Kleingewerbe OS – Design“).
+ * Ruhige Grautöne, weiche Flächen statt harter Linien, eine Akzentfarbe für das Wichtige.
+ * Die neutral-Skala und die Radien sind hier umgestellt, damit alle Seiten den neuen Look ohne Einzeländerung bekommen.
+ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-neutral-50: #f5f5f7;
+  --color-neutral-100: #ededf0;
+  --color-neutral-200: #e3e3e8;
+  --color-neutral-300: #d2d2d7;
+  --color-neutral-400: #aeaeb2;
+  --color-neutral-500: #86868b;
+  --color-neutral-600: #6e6e73;
+  --color-neutral-700: #48484a;
+  --color-neutral-800: #2c2c2e;
+  --color-neutral-900: #1d1d1f;
+  --color-neutral-950: #111113;
+
+
+  /* Akzent Graphit (Visar, 8.12.2026; vorher Blau #0A66E8). 700 ist der Hover und bei Graphit heller als 600. */
+  --color-accent-50: #e8e8ed;
+  --color-accent-100: #dedee3;
+  --color-accent-200: #d2d2d7;
+  --color-accent-500: #48484a;
+  --color-accent-600: #1d1d1f;
+  --color-accent-700: #3a3a3c;
+
+  /*
+   * Farben nach Bedeutung. Neue und geänderte Komponenten nutzen nur diese Namen (bg-surface, text-muted, bg-accent …).
+   * Die Akzentfarbe wechselt allein über die accent-Skala darüber. Dunkle Werte stehen weiter unten (prefers-color-scheme).
+   */
+  --color-canvas: var(--color-neutral-50); /* Seitenhintergrund */
+  --color-surface: #ffffff; /* Karten, Listen, Seitenleiste */
+  --color-surface-raised: #ffffff; /* Sheets, Menüs (mit shadow-raised) */
+  --color-fg: var(--color-neutral-900); /* Titel und Fließtext */
+  --color-muted: #6e6e73; /* Nebentext: 5,1 : 1 auf Weiß, 4,7 : 1 auf canvas. Für Text nie neutral-400/500. */
+  --color-line: var(--color-neutral-200); /* Trennlinien */
+  --color-accent: var(--color-accent-600); /* Fläche der Hauptknöpfe, Balken */
+  --color-accent-hover: var(--color-accent-700);
+  --color-accent-soft: var(--color-accent-50); /* aktiver Menüpunkt, Hinweisfläche */
+  --color-accent-text: var(--color-accent-600); /* Links, aktive Navigation */
+  --color-on-accent: #ffffff; /* Schrift auf der Akzentfläche (im Dunkeln dunkel, weil der Akzent hell wird) */
+  --color-success-strong: #15803d; /* Fläche „Erledigt“ beim Wischen, weiße Schrift */
+  --color-danger-strong: #c81e1e; /* Fläche des Lösch-Knopfs, weiße Schrift 5,9 : 1 in beiden Modi */
+  --color-focus: var(--color-accent-500); /* Fokusrahmen */
+  --color-success: #15803d; /* Bezahlt, erledigt: 5,0 : 1 */
+  --color-warning: #b45309; /* Bald fällig, fehlt noch: 5,0 : 1 */
+  --color-danger: #b91c1c; /* Überfällig, Fehler, Löschen: 6,5 : 1 */
+
+  /* Farben der Icon-Kacheln (Schnellzugriff, Menü auf dem Handy) */
+  --color-tint-blue: #0a66e8;
+  --color-tint-orange: #ff9500;
+  --color-tint-pink: #ff375f;
+  --color-tint-green: #30c15a;
+  --color-tint-indigo: #5e5ce6;
+  --color-tint-teal: #30b0c7;
+  --color-tint-gray: #8e8e93;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.375rem;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-card: 0 0 0 1px rgb(0 0 0 / 0.035), 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
+  --shadow-raised: 0 0 0 1px rgb(0 0 0 / 0.04), 0 2px 4px rgb(0 0 0 / 0.05), 0 12px 32px -4px rgb(0 0 0 / 0.1);
+
+  /* Bewegung: kräftige Kurven statt der Tailwind-Standards (ease-out, ease-in-out), dazu eine für Sheets */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/*
+ * Dunkelmodus (Konzept v3, E1): folgt immer dem System, ohne Schalter und ohne Cookie. Die neutral-Skala dreht sich um
+ * (helle Schrift, dunkle Flächen), die Bedeutungs-Tokens bekommen eigene Werte. Der Akzent Graphit wird hell mit dunkler
+ * Schrift. Was Papier zeigt (Rechnungsvorschau, Unterschrift, Schadensskizze), trägt data-paper und bleibt hell.
+ */
+:root {
+  color-scheme: light dark;
+  --logo-a: #48484a;
+  --logo-b: #1d1d1f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-neutral-50: #232325;
+    --color-neutral-100: #2c2c2e;
+    --color-neutral-200: #38383a;
+    --color-neutral-300: #48484a;
+    --color-neutral-400: #636366;
+    --color-neutral-500: #8e8e93;
+    --color-neutral-600: #aeaeb2;
+    --color-neutral-700: #c7c7cc;
+    --color-neutral-800: #e5e5ea;
+    --color-neutral-900: #f5f5f7;
+    --color-neutral-950: #ffffff;
+
+    --color-accent-50: #2c2c2e;
+    --color-accent-100: #3a3a3c;
+    --color-accent-200: #48484a;
+    --color-accent-500: #aeaeb2;
+    --color-accent-600: #f5f5f7;
+    --color-accent-700: #d1d1d6;
+    --color-on-accent: #1d1d1f;
+
+    --color-canvas: #111113;
+    --color-surface: #1c1c1e;
+    --color-surface-raised: #2c2c2e;
+    --color-muted: #98989d; /* 6,2 : 1 auf surface */
+    --color-success: #30d158;
+    --color-warning: #ff9f0a;
+    --color-danger: #ff6961;
+
+    /* Farbige Hinweise und Fehlertexte: helle Schrift, dunkle getönte Flächen */
+    --color-red-50: #3b1714;
+    --color-red-100: #4c1d19;
+    --color-red-400: #ff8a80;
+    --color-red-500: #ff6961;
+    --color-red-600: #ff7b72;
+    --color-red-700: #ff8f87;
+    --color-red-800: #ffa8a1;
+    --color-red-900: #ffc9c4;
+    --color-green-50: #0f2916;
+    --color-green-100: #14381f;
+    --color-green-600: #30d158;
+    --color-green-700: #4cd86f;
+    --color-green-800: #7ee39a;
+    --color-green-900: #b0f0c2;
+    --color-amber-50: #33240a;
+    --color-amber-100: #47320d;
+    --color-amber-500: #ffb340;
+    --color-amber-600: #ffad33;
+    --color-amber-700: #ffb95c;
+    --color-amber-800: #ffc979;
+    --color-amber-900: #ffdca8;
+
+    /* Schatten sieht man auf Dunkel kaum: eine feine helle Kante trennt die Flächen */
+    --shadow-sm: 0 0 0 1px rgb(255 255 255 / 0.04);
+    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.07);
+    --shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.09), 0 12px 32px -4px rgb(0 0 0 / 0.6);
+
+    --logo-a: #636366;
+    --logo-b: #3a3a3c;
+  }
+  /* Papier bleibt hell */
+  [data-paper] {
+    color-scheme: light;
+    --color-neutral-50: #f5f5f7;
+    --color-neutral-100: #ededf0;
+    --color-neutral-200: #e3e3e8;
+    --color-neutral-300: #d2d2d7;
+    --color-neutral-400: #aeaeb2;
+    --color-neutral-500: #86868b;
+    --color-neutral-600: #6e6e73;
+    --color-neutral-700: #48484a;
+    --color-neutral-800: #2c2c2e;
+    --color-neutral-900: #1d1d1f;
+    --color-surface: #ffffff;
+    --color-fg: #1d1d1f;
+    --color-muted: #6e6e73;
+    color: var(--color-fg);
+  }
+}
+
+/* Dauern: Drücken, kleine Wechsel (Hover, Reiter), Einblenden, Sheet öffnen. Schließen darf kürzer sein. */
+:root {
+  --dur-press: 120ms;
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --dur-sheet: 360ms;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    accent-color: var(--color-accent);
+    letter-spacing: -0.006em;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background-color: var(--color-accent-100);
+  }
+
+  /* „Bewegung reduzieren“ im System: Übergänge und Animationen enden sofort, Zustände wechseln ohne Weg */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/*
+ * Seitenwechsel (View Transitions, Konzept v3 C4). Nur Wechsel mit Typ bewegen sich (components/motion.tsx):
+ * der Inhalt blendet über, Seitenleiste und Tab-Leiste stehen. Was auf beiden Seiten vorkommt (Morph),
+ * wandert an seinen neuen Platz; die weiße Fläche des aktiven Reiters gleitet zum neuen Reiter.
+ */
+::view-transition {
+  pointer-events: none; /* Klicks während des Wechsels gehen an die Seite, nicht verloren */
+}
+:root {
+  view-transition-name: none; /* Seitenleiste und alles ohne Namen bleiben live: kein Standbild, Hover und Klicks wirken sofort */
+}
+::view-transition-group(.page) {
+  animation: none; /* nicht wandern: bei anderer Scrollhöhe flöge sonst die ganze Seite */
+}
+::view-transition-old(.page) {
+  animation: 120ms var(--ease-out) both vt-out;
+}
+::view-transition-new(.page) {
+  animation: var(--dur-base) var(--ease-out) both vt-in;
+}
+/* Namen nur während eines Wechsels mit passendem Typ vergeben; sonst nimmt nichts davon an einem Übergang teil */
+:root:active-view-transition-type(nav-forward, nav-back) [data-morph] {
+  view-transition-name: var(--vt);
+  view-transition-class: morph;
+}
+@media (width < 64rem) {
+  :root:active-view-transition-type(nav-forward, nav-back) [data-morph="lg"] {
+    view-transition-name: none;
+  }
+}
+@media (width >= 64rem) {
+  :root:active-view-transition-type(nav-forward, nav-back) [data-morph="mobile"] {
+    view-transition-name: none;
+  }
+}
+:root:active-view-transition-type(tab) [data-reiter] {
+  view-transition-name: var(--vt);
+  view-transition-class: tab;
+}
+/* Die Tab-Leiste (iPhone) liegt auch während des Wechsels über dem Inhalt und bleibt stehen */
+[data-tab-bar] {
+  view-transition-name: tab-leiste;
+}
+::view-transition-group(tab-leiste) {
+  animation: none;
+  z-index: 1;
+}
+::view-transition-old(tab-leiste) {
+  display: none;
+}
+::view-transition-new(tab-leiste) {
+  animation: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 250ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(.tab) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(.tab),
+::view-transition-new(.tab) {
+  animation-duration: 150ms;
+}
+::view-transition-old(.skeleton-out) {
+  animation: 150ms var(--ease-out) both vt-out;
+}
+@keyframes vt-out {
+  to { opacity: 0; }
+}
+@keyframes vt-in {
+  from { opacity: 0; }
+}
+/* Kleine Erfolgsmomente: Haken erscheint (80 % → 100 %), Balken füllt sich ab --from */
+@keyframes pop {
+  from { opacity: 0; scale: 0.8; }
+}
+@keyframes fill {
+  from { width: var(--from, 0%); }
+}
+/* „Bewegung reduzieren“: nichts wandert oder gleitet, es bleibt beim Überblenden */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-name: none !important;
+  }
+}
+
+/* Weiße Fläche mit großen Ecken und weichem Schatten (ersetzt Rahmen) */
+@utility card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+/* Seitenüberschrift */
+@utility page-title {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  @media (width >= 40rem) {
+    font-size: 2rem;
+    line-height: 2.5rem;
+  }
+}
+
+/* Kleine Überschrift über Gruppen, z. B. „HEUTE“ */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Textlink: immer unterstrichen, weil der Akzent Graphit ist und sich sonst nicht vom Text abhebt */
+@utility link {
+  color: var(--color-accent-text);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent shadow-sm transition-[background-color,transform] duration-(--dur-press) ease-out hover:bg-accent-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+}
+
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-neutral-300 bg-surface px-3 py-1.5 text-sm font-medium text-fg shadow-sm transition-[background-color,transform] duration-(--dur-press) ease-out hover:bg-canvas active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+}
+
+@utility btn-small {
+  @apply inline-flex items-center justify-center rounded-md border border-neutral-300 bg-surface px-2.5 py-1.5 text-xs font-medium text-fg shadow-sm transition-[background-color,transform] duration-(--dur-press) ease-out hover:bg-canvas active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+}
+
+/* Filter über Listen (Alle, Offen, Bezahlt …): chip oder chip-active, nie beide zusammen */
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full bg-surface px-3.5 py-1.5 text-sm text-neutral-800 shadow-[0_0_0_1px_var(--color-line)] transition-colors hover:bg-neutral-100;
+}
+
+@utility chip-active {
+  @apply inline-flex items-center gap-1 rounded-full bg-fg px-3.5 py-1.5 text-sm font-medium text-surface transition-colors hover:bg-neutral-800;
+}
+
+@utility btn-danger {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-danger-strong px-3 py-1.5 text-sm font-medium text-white shadow-sm transition-[background-color,transform] duration-(--dur-press) ease-out hover:brightness-110 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+}
+
+/* iPhone: Die Tab-Leiste weicht, solange die Tastatur offen ist (Fokus in einem Textfeld), damit das Formular Platz hat */
+body:has(:is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="submit"], [type="button"], [type="range"]), textarea):focus) :is([data-tab-bar], [data-editor-bar]) {
+  display: none;
+}
+/* Rechnungseditor (iPhone): seine Leiste mit Summe und „Festschreiben …“ steht an der Stelle der Tab-Leiste */
+body:has([data-editor-bar]) [data-tab-bar] {
+  display: none;
+}
+
+/* Offenes Sheet: die Seite dahinter scrollt nicht mit */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
